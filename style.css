@@ -1,0 +1,70 @@
+
+Action: file_editor create /app/decision-roulette/assets/style.css --file-text "/* assets/style.css — visual polish for the roulette */
+
+body {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    min-height: 100vh;
+    font-family: \"Segoe UI\", Roboto, sans-serif;
+}
+
+.card {
+    border-radius: 14px;
+    border: none;
+}
+
+/* The roulette window: a fixed-width viewport */
+.roulette-window {
+    position: relative;
+    width: 300px;
+    height: 70px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 4px solid #222;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+/* The long strip of options that scrolls horizontally */
+.roulette-track {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transition: transform 4s cubic-bezier(.17,.67,.18,1);
+}
+
+.roulette-item {
+    flex: 0 0 300px;          /* same width as window -> one at a time */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-right: 2px dashed #ccc;
+    background: #fffbe6;
+}
+
+/* Down arrow pointer over the window */
+.roulette-pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d9534f;
+    font-size: 1.8rem;
+}
+
+#winnerBox {
+    animation: pop .5s ease;
+}
+
+@keyframes pop {
+    0%   { transform: scale(.5); opacity: 0; }
+    60%  { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+"
+Observation: Create successful: /app/decision-roulette/assets/style.css
